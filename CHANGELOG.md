@@ -1,5 +1,3 @@
-## cockpit-45drives-hardware 2.8.12-1
+## cockpit-45drives-hardware 2.8.13-1
 
-* Firmware updates for NICs and HBAs are now only offered on operating systems they have been validated on; other systems show "No validated firmware update available for this configuration"
-* Mellanox NIC updates no longer force downgrades and only update the selected adapter
-* Drive details remain viewable when no firmware update is available
+* Adds updated Storcli2 9600 Firmware support, Adds TURIND8UD-2T/X550 mobo for VM2 + VM8-2G, Improves Motherboard image asset file sizes, Fixes ASROCK B860I WIFI mobo image + temp readings for X4
