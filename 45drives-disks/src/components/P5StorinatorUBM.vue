@@ -12,7 +12,7 @@ import resizeHook from "./resizeHook.js";
 // DEV MODE: fills every bay with a fake drive, outlines + labels each bay, and shows
 // cursor X,Y (chassis-image coords, i.e. the same space as the layout tables below).
 // Clicking logs the coords to the console. Use this to align bays against the artwork.
-const DEV_MODE = true;
+const DEV_MODE = false;
 
 // All coordinates are relative to the chassis image.
 // Index 0 = bay X-1 (right side of the chassis), index 14 = bay X-15 (left side).
