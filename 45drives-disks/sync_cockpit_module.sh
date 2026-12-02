@@ -19,7 +19,7 @@ echo "Removing cockpit module ($COCKPIT_MODULE) from $TEST_SERVER_A..."
 ssh root@$TEST_SERVER_A "rm -rf /usr/share/cockpit/$COCKPIT_MODULE"
 
 echo "updating $COCKPIT_MODULE on $TEST_SERVER_A using rsync..."
-rsync -a ./dist/ root@$TEST_SERVER_A:/usr/share/cockpit/$COCKPIT_MODULE/
+rsync -a --no-p --no-o --no-g --omit-dir-times -E ./dist/ root@$TEST_SERVER_A:/usr/share/cockpit/$COCKPIT_MODULE/
 
 echo "copying udev rules"
 ssh root@$TEST_SERVER_A "cp /usr/share/cockpit/$COCKPIT_MODULE/udev/68-cockpit-45drives-disks.rules /usr/lib/udev/rules.d/68-cockpit-45drives-disks.rules"
@@ -39,7 +39,7 @@ echo "Removing cockpit module ($COCKPIT_MODULE) from $TEST_SERVER_B..."
 ssh root@$TEST_SERVER_B "rm -rf /usr/share/cockpit/$COCKPIT_MODULE"
 
 echo "updating $COCKPIT_MODULE on $TEST_SERVER_B using rsync..."
-rsync -a ./dist/ root@$TEST_SERVER_B:/usr/share/cockpit/$COCKPIT_MODULE/
+rsync -a --no-p --no-o --no-g --omit-dir-times -E ./dist/ root@$TEST_SERVER_B:/usr/share/cockpit/$COCKPIT_MODULE/
 
 echo "copying udev rules"
 ssh root@$TEST_SERVER_B "cp /usr/share/cockpit/$COCKPIT_MODULE/udev/68-cockpit-45drives-disks.rules /usr/lib/udev/rules.d/68-cockpit-45drives-disks.rules"

@@ -103,6 +103,8 @@ ifndef DESTDIR
 endif
 endif
 
+REMOTE_RSYNC_FLAGS=--no-p --no-o --no-g --omit-dir-times -E
+
 install-remote : SSH=ssh $(REMOTE_TEST_USER)@$(REMOTE_TEST_HOST)
 
 
@@ -113,8 +115,8 @@ plugin-install-% plugin-install-local-% plugin-install-remote-%:
 	@echo
 	@echo Copying files
 	@test -z "$(SSH)" && \
-		cp -af $*/dist/* $(DESTDIR)$(INSTALL_PREFIX)/$*$(INSTALL_SUFFIX) || \
-		rsync -avh $*/dist/* $(REMOTE_TEST_USER)@$(REMOTE_TEST_HOST):$(DESTDIR)$(INSTALL_PREFIX)/$*$(INSTALL_SUFFIX) $(DELFLAG)
+		sh -c 'umask 022; cp -rf --no-preserve=ownership,context "$$1"/dist/* "$$2"' _ "$*" "$(DESTDIR)$(INSTALL_PREFIX)/$*$(INSTALL_SUFFIX)" || \
+		rsync -avh $(REMOTE_RSYNC_FLAGS) $*/dist/* $(REMOTE_TEST_USER)@$(REMOTE_TEST_HOST):$(DESTDIR)$(INSTALL_PREFIX)/$*$(INSTALL_SUFFIX) $(DELFLAG)
 	@echo -e $(call greentext,Done installing $*)
 	@echo
 
@@ -129,13 +131,13 @@ plugin-install-remote-% : SSH=ssh $(REMOTE_TEST_USER)@$(REMOTE_TEST_HOST)
 plugin-install-remote-% : DELFLAG=--delete
 
 system-files-install:
-	-cp -af system_files/* $(DESTDIR)/
+	-sh -c 'umask 022; if [ -d system_files ]; then cp -rf --no-preserve=ownership,context system_files/. "$(DESTDIR)/"; fi'
 
 system-files-install-local:
-	-cp -af system_files/* $(DESTDIR)/
+	-sh -c 'umask 022; if [ -d system_files ]; then cp -rf --no-preserve=ownership,context system_files/. "$(DESTDIR)/"; fi'
 
 system-files-install-remote:
-	-rsync -avh system_files/* $(REMOTE_TEST_USER)@$(REMOTE_TEST_HOST):$(DESTDIR)/
+	-rsync -avh $(REMOTE_RSYNC_FLAGS) system_files/* $(REMOTE_TEST_USER)@$(REMOTE_TEST_HOST):$(DESTDIR)/
 
 
 clean: FORCE

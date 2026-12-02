@@ -17,7 +17,7 @@ echo "Removing cockpit module ($COCKPIT_MODULE) from $TEST_SERVER..."
 ssh root@$TEST_SERVER "rm -rf /usr/share/cockpit/$COCKPIT_MODULE"
 
 echo "updating $COCKPIT_MODULE on $TEST_SERVER using rsync..."
-rsync -a ./dist/ root@$TEST_SERVER:/usr/share/cockpit/$COCKPIT_MODULE/
+rsync -a --no-p --no-o --no-g --omit-dir-times -E ./dist/ root@$TEST_SERVER:/usr/share/cockpit/$COCKPIT_MODULE/
 
 echo "Restarting Cockpit on $TEST_SERVER..."
 ssh root@$TEST_SERVER "systemctl start --now cockpit.socket"
